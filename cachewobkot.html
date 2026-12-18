@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" manifest="wobkot.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunia Game Pekanbaru</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="quiet">
+
+  <div id="Header">
+    <img src="logo.png" alt="MG Store Logo" class="brand-logo">
+    <div class="badge"><span class="dot"></span> Dunia Game Pekanbaru </div>
+    <h1 class="title">Toko Dunia Game Pekanbaru</h1>
+    <p class="subtitle"></p>
+  </div>
+
+  <div id="main-content">
+    <div id="msgs">Memulai Instalasi Cache...</div>
+  </div>
+
+  <footer>
+    <div class="credits">
+      DUNIA GAME PEKANBARU:
+      <span class="credit-item">TOKO PS2 PS3 PS4 PS5 PLAYBOX DAN SERVIS PLAYSTATION</span>
+    </div>
+    <p>HP/WA: <span>085274463992</span></p>
+  </footer>
+
+<script>
+history.replaceState(null,null,'index.html');
+var histlength=history.length;
+history.go(-histlength);
+
+function DLProgress(e){
+  Percent=(Math.round(e.loaded / e.total * 100));
+  window.msgs.innerHTML="Menginstal Cache Offline: " + Percent + "%";
+}
+function DisplayCacheProgress() {
+  window.msgs.innerHTML = "Cache Berhasil Diinstal";
+  setTimeout(function () {
+    window.location.replace("index.html");
+  }, 1500);
+}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){
+  window.msgs.innerHTML = "Kesalahan Saat Menginstal Cache! - Bersihkan dan Buka Kembali Browser Anda ...";
+};
+</script>
+</body>
+</html>
